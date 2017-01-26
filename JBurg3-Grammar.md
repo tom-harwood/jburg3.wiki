@@ -1,6 +1,25 @@
 JBurg3 generates [BURS grammars](https://en.wikipedia.org/wiki/BURS) to parse and translate tree-structured data. These grammars share many characteristics with the more familar LR family of bottom-up parsers.
 
-## Pattern Matching
+## Example
+A simple grammar that matches (arbitrarily nested) subtrees of the form `Int = Add(Int,Int)` and terminal `intLiteral` nodes:
+
+    <Grammar reducerClass="Calculator" nodeClass="Node" nonterminalClass="Nonterminal">
+        <Semantics>
+            <Nonterminal nonterminal="Int" class="java.lang.Integer"/>
+        </Semantics>
+
+        <Pattern nonterminal="Int" nodeType="IntLiteral">
+            <postCallback name="intLiteral"/>
+        </Pattern>
+
+        <Pattern nonterminal="Int" nodeType="Add">
+            <child nonterminal="Int"/>
+            <child nonterminal="Int"/>
+            <postCallback name="add"/>
+        </Pattern>
+    </Grammar>
+
+## <Pattern> Matching
 Every node in the tree matches a `<Pattern>` element (or the parse fails).
 
 ### Pattern Element Syntax
@@ -73,22 +92,3 @@ The `<Semantics>` section specifies the mappings from nonterminals to host langu
 ## `<Grammar>` Header
 
 The grammar begins with a `<Grammar>` element, which specifies the host language type of the `nodeType` and `nonterminal` elements.
-
-## Example
-
-    <Grammar reducerClass="Calculator" nodeClass="Node" nonterminalClass="Nonterminal">
-
-        <Semantics>
-            <Nonterminal nonterminal="Int" class="java.lang.Integer"/>
-        </Semantics>
-
-        <Pattern nonterminal="Int" nodeType="IntLiteral">
-            <postCallback name="intLiteral"/>
-        </Pattern>
-
-        <Pattern nonterminal="Int" nodeType="Add">
-            <child nonterminal="Int"/>
-            <child nonterminal="Int"/>
-            <postCallback name="add"/>
-        </Pattern>
-    </Grammar>

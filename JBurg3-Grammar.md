@@ -19,7 +19,7 @@ A simple grammar that matches (arbitrarily nested) subtrees of the form `Int = A
         </Pattern>
     </Grammar>
 
-## <Pattern> Matching
+## `<Pattern>` Matching
 Every node in the tree matches a `<Pattern>` element (or the parse fails).
 
 ### Pattern Element Syntax
@@ -66,6 +66,8 @@ A `<Closure>` element performs nonterminal-to-nonterminal translation.
 * `nonterminal` attribute: required. The nonterminal produced by this `Closure`.
 * `sourceNonterminal` attribute: required. A nonterminal that was produced by pattern-matching a node, or by another `Closure`.
 * `postCallback` sub-element: optional. A translation routine to convert the value represented by `sourceNonterminal` into the result `nonterminal` type.
+
+The formal description of the `sourceNonterminal` attribute implies that `Closure`s form chains back to a successful `Pattern` match. For this reason, closures are sometimes called _Chain Rules_.
 
 ### Closure Example
 

@@ -69,3 +69,26 @@ The `<Semantics>` section specifies the mappings from nonterminals to host langu
         <Nonterminal nonterminal="Int" class="java.lang.Integer"/>
         <Nonterminal nonterminal="String" class="java.lang.String"/>
     </Semantics>
+
+## `<Grammar>` Header
+
+The grammar begins with a `<Grammar>` element, which specifies the host language type of the `nodeType` and `nonterminal` elements.
+
+## Example
+
+    <Grammar reducerClass="Calculator" nodeClass="Node" nonterminalClass="Nonterminal">
+
+        <Semantics>
+            <Nonterminal nonterminal="Int" class="java.lang.Integer"/>
+        </Semantics>
+
+        <Pattern nonterminal="Int" nodeType="IntLiteral">
+            <postCallback name="intLiteral"/>
+        </Pattern>
+
+        <Pattern nonterminal="Int" nodeType="Add">
+            <child nonterminal="Int"/>
+            <child nonterminal="Int"/>
+            <postCallback name="add"/>
+        </Pattern>
+    </Grammar>

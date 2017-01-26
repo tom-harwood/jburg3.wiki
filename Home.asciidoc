@@ -1,2 +1,0 @@
-[Structure of a JBurg3 Grammar]
-[Debugging JBurg3 Grammars]

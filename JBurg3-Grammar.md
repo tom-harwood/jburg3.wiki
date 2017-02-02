@@ -1,4 +1,4 @@
-JBurg3 generates [BURS grammars](https://en.wikipedia.org/wiki/BURS) to parse and translate tree-structured data. These grammars share many characteristics with the more familar LR family of bottom-up parsers.
+JBurg3 generates [BURS grammars](https://en.wikipedia.org/wiki/BURS) to parse and translate tree-structured data. These grammars share many characteristics with the LR family of bottom-up parsers.
 
 ## Example
 A simple grammar that matches (arbitrarily nested) subtrees of the form `Int = Add(Int,Int)` and terminal `intLiteral` nodes:
